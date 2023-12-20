@@ -12,13 +12,8 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Flutter Demo',
-      theme: ThemeData(
-      ),
-      initialRoute: '/listPage',
-      routes: {
-        '/listPage': (context) => const RestaurantList(),
-      },
+      theme: ThemeData(),
+      home: const RestaurantListPage(),
     );
   }
 }
-
