@@ -1,4 +1,8 @@
+
+
 import 'package:flutter/material.dart';
+
+import '../models/restaurant_model.dart';
 
 class RestaurantDetail extends StatelessWidget {
   const RestaurantDetail(
@@ -18,11 +22,12 @@ class RestaurantDetail extends StatelessWidget {
   final String description;
   final String city;
   final String rating;
-  final List foods;
-  final List drinks;
+  final List<Drink> foods;
+  final List<Drink> drinks;
 
   @override
   Widget build(BuildContext context) {
+    
     return Scaffold(
       body: SafeArea(
           child: NestedScrollView(
@@ -31,7 +36,7 @@ class RestaurantDetail extends StatelessWidget {
                   SliverAppBar(
                       pinned: true,
                       floating: true,
-                      expandedHeight: 200,
+                      expandedHeight: MediaQuery.of(context).size.width/1.6,
                       title: Text(
                         name,
                       ),
@@ -40,7 +45,7 @@ class RestaurantDetail extends StatelessWidget {
                           tag: id,
                           child: Image.network(
                             pictureId,
-                            fit: BoxFit.fitWidth,
+                            fit: BoxFit.fitWidth,opacity: AlwaysStoppedAnimation(0.8),
                           ),
                         ),
                         titlePadding:
@@ -146,7 +151,7 @@ class RestaurantDetail extends StatelessWidget {
     );
   }
 
-  Container menusDisplay({required int length, required List menuName}) {
+  Container menusDisplay({required int length, required List<Drink> menuName}) {
     return Container(
         margin: const EdgeInsets.symmetric(vertical: 8),
         height: 100,
@@ -190,7 +195,7 @@ class RestaurantDetail extends StatelessWidget {
                   color: Colors.blue,
                 ),
                 child: Text(
-                  menuName[index]['name'],
+                  menuName[index].name,
                   maxLines: 1,
                   style: const TextStyle(
                     fontSize: 12.0,

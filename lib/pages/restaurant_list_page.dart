@@ -1,5 +1,5 @@
-import 'dart:convert';
 
+import 'package:bfaf_restaurant_app/models/restaurant_model.dart';
 import 'package:bfaf_restaurant_app/pages/restaurant_detail_page.dart';
 import 'package:flutter/material.dart';
 
@@ -14,7 +14,8 @@ class RestaurantListPage extends StatelessWidget {
               future: DefaultAssetBundle.of(context)
                   .loadString('assets/local_restaurant.json'),
               builder: (context, snapshot) {
-                final data = json.decode(snapshot.data!);
+                final List<Restaurant> restaurants =
+                    parseRestaurants(snapshot.data);
 
                 return CustomScrollView(
                   slivers: <Widget>[
@@ -25,26 +26,27 @@ class RestaurantListPage extends StatelessWidget {
                       expandedHeight: 160.0,
                       flexibleSpace: FlexibleSpaceBar(
                         titlePadding: EdgeInsets.only(left: 16, bottom: 16),
-                        title: Text('Restaurant List'),
+                        title: Text('Restaurant List',style: TextStyle(
+                        color: Colors.black,
+                        ),),
+                        
                         background: FlutterLogo(),
                       ),
                     ),
                     SliverToBoxAdapter(
                       child: Container(
-                        color: Colors.blue,
+                        
                         padding: const EdgeInsets.only(left: 16, bottom: 16),
                         child: const Text(
                           'Recommendation restaurant for you!.',
-                          style: TextStyle(
-                            color: Colors.white,
-                          ),
+                          
                         ),
                       ),
                     ),
                     SliverList(
                       delegate: SliverChildBuilderDelegate(
                         (BuildContext context, int index) {
-                          final item = data['restaurants'][index];
+                          final restaurant = restaurants[index];
                           return Container(
                             margin: const EdgeInsets.only(
                                 left: 2, bottom: 4, right: 8, top: 4),
@@ -60,28 +62,29 @@ class RestaurantListPage extends StatelessWidget {
                               onTap: () {
                                 Navigator.of(context).push(MaterialPageRoute(
                                   builder: (context) => RestaurantDetail(
-                                      name: item['name'],
-                                      id: item['id'],
-                                      pictureId: item['pictureId'],
-                                      description: item["description"],
-                                      city: item['city'],
-                                      rating: item['rating'].toString(),
-                                      foods: item['menus']['foods'],
-                                      drinks: item['menus']['drinks']),
+                                      name: restaurant.name,
+                                      id: restaurant.id,
+                                      pictureId: restaurant.pictureId,
+                                      description:restaurant.description,
+                                      city:restaurant.city,
+                                      rating: restaurant.rating.toString(),
+                                      foods:restaurant.menus.foods,
+                                      drinks: restaurant.menus.drinks),
                                 ));
                               },
                               minVerticalPadding: 0,
-                              contentPadding: const EdgeInsets.only(left: 4,right: 12),
+                              contentPadding:
+                                  const EdgeInsets.only(left: 4, right: 12),
                               leading: Hero(
-                                tag: item['id'].toString(),
+                                tag: restaurant.id,
                                 child: Image.network(
-                                  "${item['pictureId']}",
+                                  "${restaurant.pictureId}",
                                   fit: BoxFit.fitWidth,
                                   width: 100,
                                 ),
                               ),
                               title: Text(
-                                "${item['name']}",
+                                "${restaurant.name}",
                                 style: const TextStyle(
                                   fontSize: 18.0,
                                   fontWeight: FontWeight.w400,
@@ -95,7 +98,7 @@ class RestaurantListPage extends StatelessWidget {
                                     size: 20.0,
                                   ),
                                   Text(
-                                    "${item['city']}",
+                                    "${restaurant.city}",
                                     style: const TextStyle(
                                       fontSize: 16.0,
                                     ),
@@ -112,7 +115,7 @@ class RestaurantListPage extends StatelessWidget {
                                       color: Colors.yellow[800],
                                     ),
                                     Text(
-                                      "${item['rating']}",
+                                      "${restaurant.rating}",
                                       style: const TextStyle(
                                         fontSize: 12.0,
                                       ),
@@ -123,7 +126,7 @@ class RestaurantListPage extends StatelessWidget {
                             ),
                           );
                         },
-                        childCount: data['restaurants'].length,
+                        childCount: restaurants.length,
                       ),
                     ),
                   ],
