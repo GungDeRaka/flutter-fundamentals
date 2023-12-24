@@ -45,7 +45,7 @@ class RestaurantDetail extends StatelessWidget {
                           tag: id,
                           child: Image.network(
                             pictureId,
-                            fit: BoxFit.fitWidth,opacity: AlwaysStoppedAnimation(0.8),
+                            fit: BoxFit.fitWidth,opacity: const AlwaysStoppedAnimation(0.8),
                           ),
                         ),
                         titlePadding:

@@ -78,13 +78,13 @@ class RestaurantListPage extends StatelessWidget {
                               leading: Hero(
                                 tag: restaurant.id,
                                 child: Image.network(
-                                  "${restaurant.pictureId}",
+                                  restaurant.pictureId,
                                   fit: BoxFit.fitWidth,
-                                  width: 100,
+                                  width: 92,
                                 ),
                               ),
                               title: Text(
-                                "${restaurant.name}",
+                                restaurant.name,
                                 style: const TextStyle(
                                   fontSize: 18.0,
                                   fontWeight: FontWeight.w400,
@@ -98,7 +98,7 @@ class RestaurantListPage extends StatelessWidget {
                                     size: 20.0,
                                   ),
                                   Text(
-                                    "${restaurant.city}",
+                                    restaurant.city,
                                     style: const TextStyle(
                                       fontSize: 16.0,
                                     ),
