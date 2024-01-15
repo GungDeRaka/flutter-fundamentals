@@ -16,14 +16,14 @@ class RestaurantProvider extends ChangeNotifier {
   final ApiService apiService;
   String? id;
 
-  late Restaurant _restaurantsResult;
+  late Restaurants _restaurantsResult;
 
   String _message = '';
   late ResultState _state;
 
   String get message => _message;
 
-  Restaurant get result => _restaurantsResult;
+  Restaurants get result => _restaurantsResult;
 
   ResultState get state => _state;
 

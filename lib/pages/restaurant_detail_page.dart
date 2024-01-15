@@ -18,17 +18,12 @@ class RestaurantDetailPage extends StatefulWidget {
 }
 
 class _RestaurantDetailPageState extends State<RestaurantDetailPage> {
-  late RestaurantDetail restaurantDetail;
-  Future<RestaurantDetail> _result() async {
-    restaurantDetail = await ApiService().fetchDetail(widget.id);
-
-    return restaurantDetail;
-  }
+  late Future<RestaurantDetail> _result;
 
   @override
   void initState() {
     super.initState();
-    _result();
+    _result = ApiService().fetchDetail(widget.id);
   }
 
   @override
@@ -36,12 +31,12 @@ class _RestaurantDetailPageState extends State<RestaurantDetailPage> {
     // print(_result);
     return Scaffold(
         body: FutureBuilder<RestaurantDetail>(
-            future: _result(),
+            future: _result,
             builder: (context, snapshot) {
               if (snapshot.connectionState != ConnectionState.done) {
                 return const Center(
                     child: CircularProgressIndicator(
-                  color: secondaryColor,
+                  color: primaryColor,
                 ));
               } else if (snapshot.hasData) {
                 final myResto = snapshot.data!.restaurant;
@@ -56,6 +51,7 @@ class _RestaurantDetailPageState extends State<RestaurantDetailPage> {
                                     MediaQuery.of(context).size.width / 1.6,
                                 title: Text(
                                   myResto.name,
+                                  style: myTextTheme.titleLarge,
                                 ),
                                 flexibleSpace: FlexibleSpaceBar(
                                   background: Hero(
@@ -78,98 +74,68 @@ class _RestaurantDetailPageState extends State<RestaurantDetailPage> {
                           children: [
                             Text(
                               myResto.name,
-                              style: const TextStyle(
-                                fontSize: 24.0,
-                                fontWeight: FontWeight.w600,
-                              ),
+                              style: myTextTheme.titleLarge,
                             ),
                             Padding(
-                              padding: const EdgeInsets.symmetric(vertical: 8),
+                              padding: const EdgeInsets.symmetric(vertical: 4),
                               child: Row(
                                 children: [
                                   const Icon(
                                     Icons.pin_drop_outlined,
                                     size: 20.0,
+                                    color: primaryColor,
                                   ),
                                   Text(
                                     myResto.city,
-                                    style: const TextStyle(
-                                      fontSize: 16.0,
-                                    ),
+                                    style: myTextTheme.bodyLarge,
                                   ),
                                 ],
                               ),
                             ),
                             Row(
                               children: [
-                                Icon(
+                                const Icon(
                                   Icons.star,
                                   size: 20.0,
-                                  color: Colors.yellow[800],
+                                  color: primaryColor,
                                 ),
-                                Text(
-                                  myResto.rating.toString(),
-                                  style: const TextStyle(
-                                    fontSize: 16.0,
-                                  ),
-                                ),
+                                Text(myResto.rating.toString(),
+                                    style: myTextTheme.bodyMedium),
                               ],
                             ),
-                            Divider(
-                              color: Colors.grey[500],
+                            const Divider(
+                              color: primaryColor,
                             ),
-                            const Padding(
-                              padding: EdgeInsets.symmetric(vertical: 8),
-                              child: Text(
-                                "Description",
-                                style: TextStyle(
-                                  fontSize: 16.0,
-                                  fontWeight: FontWeight.w500,
-                                ),
-                              ),
+                            Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 4),
+                              child: Text("Description",
+                                  style: myTextTheme.titleMedium),
                             ),
-                            Text(
-                              myResto.description,
-                              style: const TextStyle(
-                                fontSize: 13.0,
-                              ),
+                            Text(myResto.description,
+                                style: myTextTheme.bodySmall),
+                            const Divider(
+                              color: primaryColor,
                             ),
-                            Divider(
-                              color: Colors.grey[500],
+                            Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 4),
+                              child:
+                                  Text("Menus", style: myTextTheme.titleMedium),
                             ),
-                            const Padding(
-                              padding: EdgeInsets.symmetric(vertical: 8),
-                              child: Text(
-                                "Menus",
-                                style: TextStyle(
-                                  fontSize: 20.0,
-                                  fontWeight: FontWeight.w700,
-                                ),
-                              ),
-                            ),
-                            const Text(
-                              "Foods: ",
-                              style: TextStyle(
-                                fontSize: 16.0,
-                                fontWeight: FontWeight.w500,
-                              ),
-                            ),
+                            Text("Foods: ", style: myTextTheme.bodyMedium),
                             menusDisplay(
-                                length: snapshot.data!.restaurant.menus.foods.length,
-                                menuName: snapshot.data!.restaurant.menus.foods),
+                                length: snapshot
+                                    .data!.restaurant.menus.foods.length,
+                                menuName:
+                                    snapshot.data!.restaurant.menus.foods),
                             const SizedBox(
-                              height: 8,
+                              height: 4,
                             ),
-                            const Text(
-                              "Drinks: ",
-                              style: TextStyle(
-                                fontSize: 16.0,
-                                fontWeight: FontWeight.w500,
-                              ),
-                            ),
+                            Text("Drinks: ", style: myTextTheme.bodyMedium),
                             menusDisplay(
-                                length: snapshot.data!.restaurant.menus.drinks.length,
-                                menuName: snapshot.data!.restaurant.menus.drinks)
+                                length: snapshot
+                                    .data!.restaurant.menus.drinks.length,
+                                menuName:
+                                    snapshot.data!.restaurant.menus.drinks)
                           ],
                         )));
               } else if (snapshot.hasError) {
@@ -185,8 +151,13 @@ class _RestaurantDetailPageState extends State<RestaurantDetailPage> {
       {required int length, required List<Category> menuName}) {
     return Container(
         margin: const EdgeInsets.symmetric(vertical: 8),
-        height: 100,
-        color: Colors.grey[100],
+        height: 60,
+        decoration: const BoxDecoration(
+          // color: secondaryColor,
+          borderRadius: BorderRadius.all(
+            Radius.circular(12.0),
+          ),
+        ),
         child: ListView.builder(
           scrollDirection: Axis.horizontal,
           padding: const EdgeInsets.all(8),
@@ -198,9 +169,10 @@ class _RestaurantDetailPageState extends State<RestaurantDetailPage> {
               // height: 60,
               width: 120,
               decoration: BoxDecoration(
+                color: primaryColor,
                 border: Border.all(
                   width: 1.0,
-                  color: Colors.grey[800]!,
+                  color: primaryColor,
                 ),
                 borderRadius: const BorderRadius.all(
                   Radius.circular(8.0),
@@ -212,22 +184,15 @@ class _RestaurantDetailPageState extends State<RestaurantDetailPage> {
                 decoration: BoxDecoration(
                   border: Border.all(
                     width: 0.8,
-                    color: Colors.grey[600]!,
+                    color: primaryColor,
                   ),
                   borderRadius: const BorderRadius.only(
                       bottomLeft: Radius.circular(7),
                       bottomRight: Radius.circular(7)),
-                  color: Colors.blue,
+                  color: secondaryColor,
                 ),
-                child: Text(
-                  menuName[index].name,
-                  maxLines: 1,
-                  style: const TextStyle(
-                      fontSize: 12.0,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
-                      overflow: TextOverflow.ellipsis),
-                ),
+                child: Text(menuName[index].name,
+                    maxLines: 1, style: myTextTheme.bodySmall),
               ),
             );
           },

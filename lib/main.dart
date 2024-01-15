@@ -4,6 +4,8 @@ import 'package:bfaf_restaurant_app/providers/restaurant_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import 'common/style.dart';
+
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   runApp(const MyApp());
@@ -16,7 +18,30 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Flutter Demo',
-      theme: ThemeData(),
+        theme: ThemeData(
+          // scaffoldBackgroundColor: secondaryColor,
+        colorScheme: Theme.of(context).colorScheme.copyWith(
+              primary: primaryColor,
+              secondary: secondaryColor,
+              onPrimary: Colors.black,
+              
+            ),
+        elevatedButtonTheme: ElevatedButtonThemeData(
+          style: ElevatedButton.styleFrom(
+            backgroundColor: secondaryColor,
+            foregroundColor: primaryColor,
+            textStyle: const TextStyle(),
+            shape: const RoundedRectangleBorder(
+              borderRadius: BorderRadius.all(
+                Radius.circular(0),
+              ),
+            ),
+          ),
+        ),
+        textTheme: myTextTheme,
+        appBarTheme:
+            const AppBarTheme(elevation: 0 ,foregroundColor: primaryColor),
+      ),
       home: ChangeNotifierProvider(
         create: (_) {
           return RestaurantProvider(apiService: ApiService());

@@ -1,13 +1,13 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'dart:convert';
 
-class Restaurant {
+class Restaurants {
     bool error;
     String message;
     int count;
     List<RestaurantElement> restaurants;
 
-    Restaurant({
+    Restaurants({
         required this.error,
         required this.message,
         required this.count,
@@ -24,8 +24,8 @@ class Restaurant {
     };
   }
 
-  factory Restaurant.fromMap(Map<String, dynamic> map) {
-    return Restaurant(
+  factory Restaurants.fromMap(Map<String, dynamic> map) {
+    return Restaurants(
       error: map['error'] as bool,
       message: map['message'] as String,
       count: map['count'] as int,
@@ -35,7 +35,7 @@ class Restaurant {
 
   String toJson() => json.encode(toMap());
 
-  factory Restaurant.fromJson(String source) => Restaurant.fromMap(json.decode(source) as Map<String, dynamic>);
+  factory Restaurants.fromJson(String source) => Restaurants.fromMap(json.decode(source) as Map<String, dynamic>);
 }
 
 class RestaurantElement {
