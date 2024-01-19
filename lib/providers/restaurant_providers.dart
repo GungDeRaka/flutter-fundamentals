@@ -1,4 +1,3 @@
-
 import 'package:bfaf_restaurant_app/data/models/retaurants_model.dart';
 import 'package:flutter/material.dart';
 
@@ -14,8 +13,6 @@ class RestaurantProvider extends ChangeNotifier {
   }
 
   final ApiService apiService;
-  String? id;
-
   late Restaurants _restaurantsResult;
 
   String _message = '';
@@ -48,41 +45,3 @@ class RestaurantProvider extends ChangeNotifier {
     }
   }
 }
-
-// class RestoDetailProvider extends ChangeNotifier {
-//   RestoDetailProvider({
-//     required this.id,
-//     required this.apiService,
-//   }) {
-//     _fetchDetailRestaurant(id);
-//   }
-
-//   final ApiService apiService;
-//   final String id;
-
-//   late RestaurantDetail _restoDetail;
-
-//   String _message = '';
-//   late ResultState _state;
-
-//   String get message => _message;
-
-//   RestaurantDetail get result => _restoDetail;
-
-//   ResultState get state => _state;
-//   Future _fetchDetailRestaurant(String id) async {
-//     try {
-//       _state = ResultState.loading;
-//       notifyListeners();
-//       final restaurant = await apiService.fetchDetail(id);
-//         _state = ResultState.hasData;
-//         notifyListeners();
-//         return _restoDetail = restaurant;
-      
-//     } catch (e) {
-//       _state = ResultState.error;
-//       notifyListeners();
-//       throw _message = "Error --> $e";
-//     }
-//   }
-// }

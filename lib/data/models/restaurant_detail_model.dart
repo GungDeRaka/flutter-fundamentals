@@ -2,16 +2,15 @@
 import 'dart:convert';
 
 class RestaurantDetail {
-    bool error;
-    String message;
-    RestaurantAttribute restaurant;
+  bool error;
+  String message;
+  RestaurantAttribute restaurant;
 
-    RestaurantDetail({
-        required this.error,
-        required this.message,
-        required this.restaurant,
-    });
-
+  RestaurantDetail({
+    required this.error,
+    required this.message,
+    required this.restaurant,
+  });
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -25,40 +24,42 @@ class RestaurantDetail {
     return RestaurantDetail(
       error: map['error'] as bool,
       message: map['message'] as String,
-      restaurant: RestaurantAttribute.fromMap(map['restaurant'] as Map<String,dynamic>),
+      restaurant: RestaurantAttribute.fromMap(
+          map['restaurant'] as Map<String, dynamic>),
     );
   }
 
   String toJson() => json.encode(toMap());
 
-  factory RestaurantDetail.fromJson(String source) => RestaurantDetail.fromMap(json.decode(source) as Map<String, dynamic>);
+  factory RestaurantDetail.fromJson(String source) =>
+      RestaurantDetail.fromMap(json.decode(source) as Map<String, dynamic>);
 }
 
 class RestaurantAttribute {
-    String id;
-    String name;
-    String description;
-    String city;
-    String address;
-    String pictureId;
-    List<Category> categories;
-    Menus menus;
-    double rating;
-    List<CustomerReview> customerReviews;
+  String id;
+  String name;
+  String city;
+  String description;
+  String pictureId;
+  String address;
+  double rating;
 
-    RestaurantAttribute({
-        required this.id,
-        required this.name,
-        required this.description,
-        required this.city,
-        required this.address,
-        required this.pictureId,
-        required this.categories,
-        required this.menus,
-        required this.rating,
-        required this.customerReviews,
-    });
+  List<Category> categories;
+  Menus menus;
+  List<CustomerReview> customerReviews;
 
+  RestaurantAttribute({
+    required this.id,
+    required this.name,
+    required this.description,
+    required this.city,
+    required this.address,
+    required this.pictureId,
+    required this.categories,
+    required this.menus,
+    required this.rating,
+    required this.customerReviews,
+  });
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -83,25 +84,33 @@ class RestaurantAttribute {
       city: map['city'] as String,
       address: map['address'] as String,
       pictureId: map['pictureId'] as String,
-      categories: List<Category>.from((map['categories']  ).map<Category>((x) => Category.fromMap(x as Map<String,dynamic>),),),
-      menus: Menus.fromMap(map['menus'] as Map<String,dynamic>),
+      categories: List<Category>.from(
+        (map['categories']).map<Category>(
+          (x) => Category.fromMap(x as Map<String, dynamic>),
+        ),
+      ),
+      menus: Menus.fromMap(map['menus'] as Map<String, dynamic>),
       rating: map['rating'].toDouble(),
-      customerReviews: List<CustomerReview>.from((map['customerReviews']  ).map<CustomerReview>((x) => CustomerReview.fromMap(x as Map<String,dynamic>),),),
+      customerReviews: List<CustomerReview>.from(
+        (map['customerReviews']).map<CustomerReview>(
+          (x) => CustomerReview.fromMap(x as Map<String, dynamic>),
+        ),
+      ),
     );
   }
 
   String toJson() => json.encode(toMap());
 
-  factory RestaurantAttribute.fromJson(String source) => RestaurantAttribute.fromMap(json.decode(source) as Map<String, dynamic>);
+  factory RestaurantAttribute.fromJson(String source) =>
+      RestaurantAttribute.fromMap(json.decode(source) as Map<String, dynamic>);
 }
 
 class Category {
-    String name;
+  String name;
 
-    Category({
-        required this.name,
-    });
-
+  Category({
+    required this.name,
+  });
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -117,20 +126,20 @@ class Category {
 
   String toJson() => json.encode(toMap());
 
-  factory Category.fromJson(String source) => Category.fromMap(json.decode(source) as Map<String, dynamic>);
+  factory Category.fromJson(String source) =>
+      Category.fromMap(json.decode(source) as Map<String, dynamic>);
 }
 
 class CustomerReview {
-    String name;
-    String review;
-    String date;
+  String name;
+  String review;
+  String date;
 
-    CustomerReview({
-        required this.name,
-        required this.review,
-        required this.date,
-    });
-
+  CustomerReview({
+    required this.name,
+    required this.review,
+    required this.date,
+  });
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -150,18 +159,18 @@ class CustomerReview {
 
   String toJson() => json.encode(toMap());
 
-  factory CustomerReview.fromJson(String source) => CustomerReview.fromMap(json.decode(source) as Map<String, dynamic>);
+  factory CustomerReview.fromJson(String source) =>
+      CustomerReview.fromMap(json.decode(source) as Map<String, dynamic>);
 }
 
 class Menus {
-    List<Category> foods;
-    List<Category> drinks;
+  List<Category> foods;
+  List<Category> drinks;
 
-    Menus({
-        required this.foods,
-        required this.drinks,
-    });
-
+  Menus({
+    required this.foods,
+    required this.drinks,
+  });
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -172,12 +181,21 @@ class Menus {
 
   factory Menus.fromMap(Map<String, dynamic> map) {
     return Menus(
-      foods: List<Category>.from((map['foods']  ).map<Category>((x) => Category.fromMap(x as Map<String,dynamic>),),),
-      drinks: List<Category>.from((map['drinks']  ).map<Category>((x) => Category.fromMap(x as Map<String,dynamic>),),),
+      foods: List<Category>.from(
+        (map['foods']).map<Category>(
+          (x) => Category.fromMap(x as Map<String, dynamic>),
+        ),
+      ),
+      drinks: List<Category>.from(
+        (map['drinks']).map<Category>(
+          (x) => Category.fromMap(x as Map<String, dynamic>),
+        ),
+      ),
     );
   }
 
   String toJson() => json.encode(toMap());
 
-  factory Menus.fromJson(String source) => Menus.fromMap(json.decode(source) as Map<String, dynamic>);
+  factory Menus.fromJson(String source) =>
+      Menus.fromMap(json.decode(source) as Map<String, dynamic>);
 }

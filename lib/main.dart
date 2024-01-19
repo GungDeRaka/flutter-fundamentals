@@ -16,38 +16,38 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Flutter Demo',
-        theme: ThemeData(
-          // scaffoldBackgroundColor: secondaryColor,
-        colorScheme: Theme.of(context).colorScheme.copyWith(
-              primary: primaryColor,
-              secondary: secondaryColor,
-              onPrimary: Colors.black,
-              
-            ),
-        elevatedButtonTheme: ElevatedButtonThemeData(
-          style: ElevatedButton.styleFrom(
-            backgroundColor: secondaryColor,
-            foregroundColor: primaryColor,
-            textStyle: const TextStyle(),
-            shape: const RoundedRectangleBorder(
-              borderRadius: BorderRadius.all(
-                Radius.circular(0),
+    return MultiProvider(
+        providers: [
+          ChangeNotifierProvider<RestaurantProvider>(
+            create: (_) => RestaurantProvider(apiService: ApiService()),
+          ),
+        ],
+        child: MaterialApp(
+          title: 'Flutter Demo',
+          theme: ThemeData(
+            // scaffoldBackgroundColor: secondaryColor,
+            colorScheme: Theme.of(context).colorScheme.copyWith(
+                  primary: primaryColor,
+                  secondary: secondaryColor,
+                  onPrimary: Colors.black,
+                ),
+            elevatedButtonTheme: ElevatedButtonThemeData(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: secondaryColor,
+                foregroundColor: primaryColor,
+                textStyle: const TextStyle(),
+                shape: const RoundedRectangleBorder(
+                  borderRadius: BorderRadius.all(
+                    Radius.circular(0),
+                  ),
+                ),
               ),
             ),
+            textTheme: myTextTheme,
+            appBarTheme:
+                const AppBarTheme(elevation: 0, foregroundColor: primaryColor),
           ),
-        ),
-        textTheme: myTextTheme,
-        appBarTheme:
-            const AppBarTheme(elevation: 0 ,foregroundColor: primaryColor),
-      ),
-      home: ChangeNotifierProvider(
-        create: (_) {
-          return RestaurantProvider(apiService: ApiService());
-        },
-        child: const RestaurantListPage(),
-      ),
-    );
+          home: const RestaurantListPage(),
+        ));
   }
 }

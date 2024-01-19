@@ -15,13 +15,9 @@ class CustomTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.only(
-          left: 2, bottom: 4, right: 8, top: 4),
+      margin: const EdgeInsets.only(left: 2, bottom: 4, right: 8, top: 4),
       decoration: BoxDecoration(
-        border: Border.all(
-          width: 1.0,
-          color: primaryColor
-        ),
+        border: Border.all(width: 1.0, color: primaryColor),
         borderRadius: const BorderRadius.all(
           Radius.circular(8.0),
         ),
@@ -31,14 +27,13 @@ class CustomTile extends StatelessWidget {
           Navigator.push(
               context,
               MaterialPageRoute(
-                builder: (context) => RestaurantDetailPage(id: restaurant.id,),
-                
+                builder: (context) => RestaurantDetailPage(
+                  id: restaurant.id,
+                ),
               ));
         },
         minVerticalPadding: 0,
-        
-        contentPadding:
-            const EdgeInsets.only(left: 4, right: 16),
+        contentPadding: const EdgeInsets.only(left: 4, right: 16),
         leading: Hero(
           tag: restaurant.id,
           child: Image.network(
@@ -47,12 +42,10 @@ class CustomTile extends StatelessWidget {
             width: 92,
           ),
         ),
-        title: Text(
-          restaurant.name,
-          overflow: TextOverflow.ellipsis,
-          maxLines: 1,
-          style: myTextTheme.titleMedium
-        ),
+        title: Text(restaurant.name,
+            overflow: TextOverflow.ellipsis,
+            maxLines: 1,
+            style: myTextTheme.titleMedium),
         subtitle: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -61,21 +54,14 @@ class CustomTile extends StatelessWidget {
               size: 20.0,
               color: primaryColor,
             ),
-            Text(
-              restaurant.city,
-              style: myTextTheme.bodyMedium
-            ),
+            Text(restaurant.city, style: myTextTheme.bodyMedium),
           ],
         ),
         trailing: SizedBox(
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(
-                Icons.star,
-                size: 16.0,
-                color: primaryColor
-              ),
+              const Icon(Icons.star, size: 16.0, color: primaryColor),
               Text(
                 "${restaurant.rating}",
                 style: const TextStyle(

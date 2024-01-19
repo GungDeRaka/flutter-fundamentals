@@ -72,36 +72,36 @@ class _RestaurantDetailPageState extends State<RestaurantDetailPage> {
                           padding: const EdgeInsets.only(
                               top: 12, left: 12, right: 16),
                           children: [
-                            Text(
-                              myResto.name,
-                              style: myTextTheme.titleLarge,
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              mainAxisSize: MainAxisSize.max,
+                              children: [
+                                Text(
+                                  myResto.name,
+                                  style: myTextTheme.titleLarge,
+                                ),
+                                Row(
+                                  children: [
+                                    const Icon(
+                                      Icons.star,
+                                      size: 20.0,
+                                      color: primaryColor,
+                                    ),
+                                    Text(myResto.rating.toString(),
+                                        style: myTextTheme.bodyMedium),
+                                  ],
+                                ),
+                              ],
                             ),
                             Padding(
-                              padding: const EdgeInsets.symmetric(vertical: 4),
-                              child: Row(
-                                children: [
-                                  const Icon(
-                                    Icons.pin_drop_outlined,
-                                    size: 20.0,
-                                    color: primaryColor,
-                                  ),
-                                  Text(
-                                    myResto.city,
-                                    style: myTextTheme.bodyLarge,
-                                  ),
-                                ],
+                              padding: const EdgeInsets.symmetric(
+                                  vertical: 4, horizontal: 2),
+                              child: Text(
+                                "Address:\n${myResto.address}, ${myResto.city}",
+                                style: myTextTheme.bodyMedium,
+                                maxLines: 4,
+                                overflow: TextOverflow.visible,
                               ),
-                            ),
-                            Row(
-                              children: [
-                                const Icon(
-                                  Icons.star,
-                                  size: 20.0,
-                                  color: primaryColor,
-                                ),
-                                Text(myResto.rating.toString(),
-                                    style: myTextTheme.bodyMedium),
-                              ],
                             ),
                             const Divider(
                               color: primaryColor,
