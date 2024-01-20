@@ -24,13 +24,8 @@ class CustomTile extends StatelessWidget {
       ),
       child: ListTile(
         onTap: () {
-          Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (context) => RestaurantDetailPage(
-                  id: restaurant.id,
-                ),
-              ));
+          Navigator.pushNamed(context, RestaurantDetailPage.routeName,
+              arguments: restaurant.id);
         },
         minVerticalPadding: 0,
         contentPadding: const EdgeInsets.only(left: 4, right: 16),

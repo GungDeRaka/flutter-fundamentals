@@ -6,21 +6,18 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../data/api/api_service.dart';
 
-class SearchPage extends StatefulWidget {
-  const SearchPage({super.key, required this.query});
-  final String query;
-  @override
-  State<SearchPage> createState() => _SearchPageState();
-}
+class SearchPage extends StatelessWidget {
+  SearchPage({super.key, required this.query});
 
-class _SearchPageState extends State<SearchPage> {
-  TextEditingController searchController = TextEditingController();
+  static String routeName = '/search';
+
+  final String query;
+  final TextEditingController searchController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider<SearchProvider>(
-      create: (_) =>
-          SearchProvider(apiService: ApiService(), query: widget.query),
+      create: (_) => SearchProvider(apiService: ApiService(), query: query),
       child: Scaffold(
         appBar: AppBar(
           title: const Text('Search Restaurants'),

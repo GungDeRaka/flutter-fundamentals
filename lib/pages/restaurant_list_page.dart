@@ -10,6 +10,8 @@ import '../widgets/custom_tile.dart';
 class RestaurantListPage extends StatelessWidget {
   const RestaurantListPage({super.key});
 
+  static String routeName = '/list';
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -74,9 +76,12 @@ class RestaurantListPage extends StatelessWidget {
             context: context,
             isScrollControlled: true,
             elevation: MediaQuery.of(context).size.height / 5,
-            // useSafeArea: true,
             backgroundColor: secondaryColor,
-            shape: Border.all(style: BorderStyle.solid),
+            shape: const Border(
+              right: BorderSide(color: primaryColor, width: 2),
+              left: BorderSide(color: primaryColor, width: 2),
+              top: BorderSide(color: primaryColor, width: 2),
+            ),
             builder: (context) {
               return Container(
                 padding: EdgeInsets.only(
@@ -89,18 +94,18 @@ class RestaurantListPage extends StatelessWidget {
                 ),
                 child: TextField(
                   onSubmitted: (String? query) {
-                    Navigator.of(context)
-                        .push(MaterialPageRoute(
-                          builder: (context) => SearchPage(
-                            query: query!,
-                          ),
-                        ))
-                        .then((value) => Navigator.pop(context));
+                    Navigator.pushNamed(context, SearchPage.routeName,
+                            arguments: query)
+                        .whenComplete(() => Navigator.pop(context));
                   },
                   decoration: const InputDecoration(
+                      suffixIcon: Icon(
+                        Icons.search,
+                        color: primaryColor,
+                      ),
                       border: OutlineInputBorder(),
                       contentPadding: EdgeInsets.all(30),
-                      labelText: 'Ketik di sini'),
+                      labelText: 'Cari Restaurant..'),
                 ),
               );
             },

@@ -14,11 +14,12 @@ class SearchProvider extends ChangeNotifier {
   }
 
   final ApiService apiService;
+  String query;
 
   String _message = '';
-  String query;
   SearchRestaurant _searchResults =
       SearchRestaurant(error: true, founded: 0, restaurants: []);
+
   late ResultState _state;
 
   String get message => _message;

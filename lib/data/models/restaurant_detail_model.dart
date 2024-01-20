@@ -1,6 +1,8 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'dart:convert';
 
+import 'customer_review_model.dart';
+
 class RestaurantDetail {
   bool error;
   String message;
@@ -46,7 +48,7 @@ class RestaurantAttribute {
 
   List<Category> categories;
   Menus menus;
-  List<CustomerReview> customerReviews;
+  List<CustomerReviewElement> customerReviews;
 
   RestaurantAttribute({
     required this.id,
@@ -72,7 +74,7 @@ class RestaurantAttribute {
       'categories': categories.map((x) => x.toMap()).toList(),
       'menus': menus.toMap(),
       'rating': rating,
-      'customerReviews': customerReviews.map((x) => x.toMap()).toList(),
+      'customerReviewElements': customerReviews.map((x) => x.toMap()).toList(),
     };
   }
 
@@ -91,9 +93,9 @@ class RestaurantAttribute {
       ),
       menus: Menus.fromMap(map['menus'] as Map<String, dynamic>),
       rating: map['rating'].toDouble(),
-      customerReviews: List<CustomerReview>.from(
-        (map['customerReviews']).map<CustomerReview>(
-          (x) => CustomerReview.fromMap(x as Map<String, dynamic>),
+      customerReviews: List<CustomerReviewElement>.from(
+        (map['customerReviews']).map<CustomerReviewElement>(
+          (x) => CustomerReviewElement.fromMap(x as Map<String, dynamic>),
         ),
       ),
     );
@@ -130,38 +132,7 @@ class Category {
       Category.fromMap(json.decode(source) as Map<String, dynamic>);
 }
 
-class CustomerReview {
-  String name;
-  String review;
-  String date;
 
-  CustomerReview({
-    required this.name,
-    required this.review,
-    required this.date,
-  });
-
-  Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'review': review,
-      'date': date,
-    };
-  }
-
-  factory CustomerReview.fromMap(Map<String, dynamic> map) {
-    return CustomerReview(
-      name: map['name'] as String,
-      review: map['review'] as String,
-      date: map['date'] as String,
-    );
-  }
-
-  String toJson() => json.encode(toMap());
-
-  factory CustomerReview.fromJson(String source) =>
-      CustomerReview.fromMap(json.decode(source) as Map<String, dynamic>);
-}
 
 class Menus {
   List<Category> foods;

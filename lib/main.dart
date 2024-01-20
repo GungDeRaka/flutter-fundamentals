@@ -1,5 +1,7 @@
 import 'package:bfaf_restaurant_app/data/api/api_service.dart';
+import 'package:bfaf_restaurant_app/pages/restaurant_detail_page.dart';
 import 'package:bfaf_restaurant_app/pages/restaurant_list_page.dart';
+import 'package:bfaf_restaurant_app/pages/search_restaurant_page.dart';
 import 'package:bfaf_restaurant_app/providers/restaurant_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -21,6 +23,7 @@ class MyApp extends StatelessWidget {
           ChangeNotifierProvider<RestaurantProvider>(
             create: (_) => RestaurantProvider(apiService: ApiService()),
           ),
+          
         ],
         child: MaterialApp(
           title: 'Flutter Demo',
@@ -47,7 +50,15 @@ class MyApp extends StatelessWidget {
             appBarTheme:
                 const AppBarTheme(elevation: 0, foregroundColor: primaryColor),
           ),
-          home: const RestaurantListPage(),
+          initialRoute: RestaurantListPage.routeName,
+          routes: {
+            RestaurantListPage.routeName: (context) =>
+                const RestaurantListPage(),
+            RestaurantDetailPage.routeName: (context) => RestaurantDetailPage(
+                id: ModalRoute.of(context)?.settings.arguments as String),
+            SearchPage.routeName: (context) => SearchPage(
+                query: ModalRoute.of(context)?.settings.arguments as String)
+          },
         ));
   }
 }
