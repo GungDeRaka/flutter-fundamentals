@@ -1,12 +1,14 @@
 import 'package:bfaf_restaurant_app/data/api/api_service.dart';
+import 'package:bfaf_restaurant_app/pages/home_page.dart';
 import 'package:bfaf_restaurant_app/pages/restaurant_detail_page.dart';
 import 'package:bfaf_restaurant_app/pages/restaurant_list_page.dart';
 import 'package:bfaf_restaurant_app/pages/search_restaurant_page.dart';
-import 'package:bfaf_restaurant_app/providers/restaurant_providers.dart';
+import 'package:bfaf_restaurant_app/providers/provider_export.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import 'common/style.dart';
+import 'data/db/database_helper.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -22,6 +24,9 @@ class MyApp extends StatelessWidget {
         providers: [
           ChangeNotifierProvider<RestaurantProvider>(
             create: (_) => RestaurantProvider(apiService: ApiService()),
+          ),
+          ChangeNotifierProvider<DatabaseProvider>(
+            create: (_) => DatabaseProvider(databaseHelper: DatabaseHelper()),
           ),
           
         ],
@@ -52,6 +57,7 @@ class MyApp extends StatelessWidget {
           ),
           initialRoute: RestaurantListPage.routeName,
           routes: {
+            HomePage.routeName :(context) =>const HomePage(),
             RestaurantListPage.routeName: (context) =>
                 const RestaurantListPage(),
             RestaurantDetailPage.routeName: (context) => RestaurantDetailPage(

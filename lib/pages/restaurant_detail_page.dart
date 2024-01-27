@@ -19,7 +19,6 @@ class RestaurantDetailPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // print(_result);
     return ChangeNotifierProvider<DetailProvider>(
       create: (context) => DetailProvider(id: id, apiService: ApiService()),
       child: Scaffold(
@@ -39,27 +38,60 @@ class RestaurantDetailPage extends StatelessWidget {
                 child: NestedScrollView(
                   headerSliverBuilder: (context, innerBoxIsScrolled) {
                     return [
-                      SliverAppBar(
-                          pinned: true,
-                          floating: true,
-                          expandedHeight:
-                              MediaQuery.of(context).size.width / 1.6,
-                          title: Text(
-                            myResto.name,
-                            style: myTextTheme.titleLarge,
-                          ),
-                          flexibleSpace: FlexibleSpaceBar(
-                            background: Hero(
-                              tag: myResto.id,
-                              child: Image.network(
-                                "https://restaurant-api.dicoding.dev/images/medium/${myResto.pictureId}",
-                                fit: BoxFit.fitWidth,
-                                opacity: const AlwaysStoppedAnimation(0.8),
-                              ),
-                            ),
-                            titlePadding:
-                                const EdgeInsets.only(left: 16, bottom: 16),
-                          ))
+                      FutureBuilder<bool>(
+                          future:
+                              context.read<DatabaseProvider>().isFavourited(id),
+                          builder: (context, snapshot) {
+                            var isFavourited = snapshot.data ?? false;
+                            return SliverAppBar(
+                                pinned: true,
+                                floating: true,
+                                expandedHeight:
+                                    MediaQuery.of(context).size.width / 1.6,
+                                actions: [
+                                  ElevatedButton(
+                                      style: ElevatedButton.styleFrom(
+                                          shape: const CircleBorder()),
+                                      onPressed: () {
+                                        var size = MediaQuery.of(context).size;
+                                        showMenu(
+                                            context: context,
+                                            position: RelativeRect.fromSize(
+                                                Rect.fromLTWH(
+                                                    size.width, 0, 0, 0),
+                                                Size(40, 40)),
+                                            items: [
+                                              const PopupMenuItem(
+                                                  child: Text(
+                                                      "Maaf banget, Anda tidak dapat mengubah nilai tombol \"Favorit\" pada halaman ini 😁.")),
+                                              PopupMenuItem(
+                                                  child: Text(isFavourited
+                                                      ? "Kembali ke halaman sebelumnya untuk menghapus Restaurant dari daftar Favorit. "
+                                                      : "Kembali ke halaman sebelumnya untuk manambahkan Restaurant ke daftar Favorit. ")),
+                                            ]);
+                                      },
+                                      child: Icon(isFavourited
+                                          ? Icons.favorite
+                                          : Icons.favorite_outline))
+                                ],
+                                title: Text(
+                                  myResto.name,
+                                  style: myTextTheme.titleLarge,
+                                ),
+                                flexibleSpace: FlexibleSpaceBar(
+                                  background: Hero(
+                                    tag: myResto.id,
+                                    child: Image.network(
+                                      "https://restaurant-api.dicoding.dev/images/medium/${myResto.pictureId}",
+                                      fit: BoxFit.fitWidth,
+                                      opacity:
+                                          const AlwaysStoppedAnimation(0.8),
+                                    ),
+                                  ),
+                                  titlePadding: const EdgeInsets.only(
+                                      left: 16, bottom: 16),
+                                ));
+                          })
                     ];
                   },
                   body: ListView(

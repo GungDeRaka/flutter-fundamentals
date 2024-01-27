@@ -74,7 +74,10 @@ class RestaurantListPage extends StatelessWidget {
           },
         ),
       ),
+      floatingActionButtonLocation: FloatingActionButtonLocation.miniStartFloat,
+      floatingActionButtonAnimator: FloatingActionButtonAnimator.scaling,
       floatingActionButton: FloatingActionButton(
+shape: CircleBorder(),
         onPressed: () {
           showModalBottomSheet(
             context: context,
