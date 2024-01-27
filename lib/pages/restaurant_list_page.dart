@@ -1,4 +1,5 @@
 import 'package:bfaf_restaurant_app/pages/search_restaurant_page.dart';
+import 'package:bfaf_restaurant_app/utils/notification_helper.dart';
 import '../providers/provider_export.dart';
 
 import 'package:flutter/material.dart';
@@ -8,9 +9,10 @@ import '../common/style.dart';
 import '../widgets/custom_tile.dart';
 
 class RestaurantListPage extends StatelessWidget {
-  const RestaurantListPage({super.key});
+  RestaurantListPage({super.key});
 
   static String routeName = '/list';
+  final NotificationHelper notificationHelper = NotificationHelper();
 
   @override
   Widget build(BuildContext context) {
@@ -36,14 +38,15 @@ class RestaurantListPage extends StatelessWidget {
                   slivers: <Widget>[
                     SliverAppBar(
                       pinned: true,
-                      // snap: _snap,
                       floating: true,
                       expandedHeight: 160.0,
                       flexibleSpace: FlexibleSpaceBar(
                         titlePadding:
                             const EdgeInsets.only(left: 16, bottom: 20),
                         title: Text('Restaurant List',
-                            style: myTextTheme.titleLarge),
+                            style: TextStyle(
+                                fontStyle: myTextTheme.titleLarge!.fontStyle,
+                                color: primaryColor)),
                         background: const FlutterLogo(),
                       ),
                     ),
@@ -77,7 +80,7 @@ class RestaurantListPage extends StatelessWidget {
       floatingActionButtonLocation: FloatingActionButtonLocation.miniStartFloat,
       floatingActionButtonAnimator: FloatingActionButtonAnimator.scaling,
       floatingActionButton: FloatingActionButton(
-shape: CircleBorder(),
+        shape: CircleBorder(),
         onPressed: () {
           showModalBottomSheet(
             context: context,

@@ -201,7 +201,7 @@ class RestaurantDetailPage extends StatelessWidget {
                                                 width: 1.0,
                                                 color: primaryColor,
                                               ),
-                                              color: Colors.white,
+                                              color:primaryColor.withOpacity(0.9),
                                             ),
                                             child: RichText(
                                                 text: TextSpan(children: [

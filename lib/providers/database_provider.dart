@@ -2,7 +2,7 @@ import 'package:bfaf_restaurant_app/data/models/retaurants_model.dart';
 import 'package:flutter/material.dart';
 
 import '../data/db/database_helper.dart';
-import 'result_state.dart';
+import '../utils/result_state.dart';
 
 class DatabaseProvider extends ChangeNotifier {
   final DatabaseHelper databaseHelper;

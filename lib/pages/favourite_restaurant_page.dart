@@ -21,7 +21,7 @@ class FavouritePage extends StatelessWidget {
             children: [
               Container(
                 alignment: Alignment.center,
-                child:const Icon(
+                child: const Icon(
                   Icons.bookmark_outline_rounded,
                   size: 100,
                   color: primaryColor,
@@ -42,7 +42,6 @@ class FavouritePage extends StatelessWidget {
                           ))
                         : (state == ResultState.hasData)
                             ? ListView.builder(
-                              
                                 itemCount: db.favourites.length,
                                 itemBuilder: (context, index) {
                                   return CustomTile(
