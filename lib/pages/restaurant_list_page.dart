@@ -1,5 +1,5 @@
 import 'package:bfaf_restaurant_app/pages/search_restaurant_page.dart';
-import 'package:bfaf_restaurant_app/providers/restaurant_providers.dart';
+import '../providers/provider_export.dart';
 
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -51,7 +51,11 @@ class RestaurantListPage extends StatelessWidget {
                       delegate: SliverChildBuilderDelegate(
                         (BuildContext context, int index) {
                           final restaurant = state.result.restaurants[index];
-                          return CustomTile(restaurant: restaurant);
+                          if (state.state == ResultState.error) {
+                            return const Text("");
+                          } else {
+                            return CustomTile(restaurant: restaurant);
+                          }
                         },
                         childCount: state.result.restaurants.length,
                       ),

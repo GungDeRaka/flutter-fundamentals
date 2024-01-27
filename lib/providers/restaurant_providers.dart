@@ -1,9 +1,11 @@
+import 'dart:io';
+
 import 'package:bfaf_restaurant_app/data/models/retaurants_model.dart';
 import 'package:flutter/material.dart';
-
+import 'package:http/http.dart'as http;
+import '../providers/provider_export.dart';
 import '../data/api/api_service.dart';
 
-enum ResultState { loading, noData, hasData, error }
 
 class RestaurantProvider extends ChangeNotifier {
   RestaurantProvider({
@@ -28,7 +30,7 @@ class RestaurantProvider extends ChangeNotifier {
     try {
       _state = ResultState.loading;
       notifyListeners();
-      final restaurants = await apiService.fetchRestaurants();
+      final restaurants = await apiService.fetchRestaurants(http.Client());
       if (restaurants.restaurants.isEmpty) {
         _state = ResultState.noData;
         notifyListeners();
@@ -38,10 +40,10 @@ class RestaurantProvider extends ChangeNotifier {
         notifyListeners();
         return _restaurantsResult = restaurants;
       }
-    } catch (e) {
+    } on SocketException {
       _state = ResultState.error;
       notifyListeners();
-      throw _message = "Error --> $e";
-    }
+      return _message = 'No Internet Connection';
+    } 
   }
 }

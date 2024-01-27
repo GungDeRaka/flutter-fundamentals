@@ -161,7 +161,8 @@ class RestaurantDetailPage extends StatelessWidget {
                                                 const EdgeInsets.only(top: 8),
                                             padding: const EdgeInsets.all(8),
                                             decoration: BoxDecoration(
-                                              borderRadius: const BorderRadius.all(
+                                              borderRadius:
+                                                  const BorderRadius.all(
                                                 Radius.circular(4.0),
                                               ),
                                               border: Border.all(
@@ -204,7 +205,12 @@ class RestaurantDetailPage extends StatelessWidget {
                 ),
               );
             case ResultState.error:
-              return Material(child: Center(child: Text(detail.message)));
+              return const Material(
+                  child: Center(
+                      child: Text(
+                "Problem occurs, check connection or reload this page",
+                textAlign: TextAlign.center,
+              )));
             default:
               return const Material(child: Text(''));
           }
@@ -254,8 +260,9 @@ class RestaurantDetailPage extends StatelessWidget {
                               },
                               decoration: const InputDecoration(
                                   border: OutlineInputBorder(),
-                                  contentPadding: EdgeInsets.all(12),
-                                  labelText: 'Cari Restaurant..'),
+                                  contentPadding: EdgeInsets.all(20),
+                                  labelText:
+                                      'Beri ulasan tentang resto kami..'),
                             ),
                             ElevatedButton(
                               style: ElevatedButton.styleFrom(

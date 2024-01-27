@@ -14,8 +14,8 @@ import '../models/search_model.dart';
 class ApiService {
   static const String _baseUrl = 'https://restaurant-api.dicoding.dev/';
 
-  Future<Restaurants> fetchRestaurants() async {
-    final response = await http.get(Uri.parse("${_baseUrl}list"));
+  Future<Restaurants> fetchRestaurants(http.Client client) async {
+    final response = await client.get(Uri.parse("${_baseUrl}list"));
     if (response.statusCode == 200) {
       return Restaurants.fromJson(response.body);
     } else {

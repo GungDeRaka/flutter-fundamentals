@@ -1,8 +1,11 @@
+import 'dart:io';
+
 import 'package:bfaf_restaurant_app/data/models/restaurant_detail_model.dart';
 import 'package:flutter/material.dart';
+import 'package:http/http.dart';
 
 import '../data/api/api_service.dart';
-import 'restaurant_providers.dart';
+import '../providers/provider_export.dart';
 
 
 
@@ -26,17 +29,6 @@ class DetailProvider extends ChangeNotifier {
 
   String get message => _message;
 
-  // String get name => _name;
-  // set name(String value) {
-  //   assert(value.isNotEmpty);
-  //   _name = value;
-  // }
-
-  // String get review => _review;
-  // set review(String value) {
-  //   assert(value.isNotEmpty);
-  //   _review = value;
-  // }
 
   RestaurantDetail get detailResult => _detailResult;
 
@@ -76,10 +68,14 @@ class DetailProvider extends ChangeNotifier {
         notifyListeners();
         return _detailResult.restaurant.customerReviews = reviews.customerReviews;
       }
-    } catch (e) {
+    } on SocketException {
       _state = ResultState.error;
       notifyListeners();
-      throw _message = "Error --> $e";
+      return _message = 'No Internet Connection';
+    } on ClientException  {
+      _state = ResultState.error;
+      notifyListeners();
+      return _message = 'No Internet Connection';
     }
   }
 }

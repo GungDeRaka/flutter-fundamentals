@@ -1,9 +1,12 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:http/http.dart';
 
 import '../data/api/api_service.dart';
 import '../data/models/search_model.dart';
-import 'restaurant_providers.dart';
+import '../providers/provider_export.dart';
 
 class SearchProvider extends ChangeNotifier {
   SearchProvider({
@@ -43,10 +46,15 @@ class SearchProvider extends ChangeNotifier {
         notifyListeners();
         return _searchResults = results;
       }
-    } catch (e) {
+    } on SocketException {
       _state = ResultState.error;
       notifyListeners();
-      throw _message = "Error --> $e";
+      return _message = 'No Internet Connection';
+    } on ClientException {
+      _state = ResultState.error;
+      notifyListeners();
+
+      return _message = 'No Internet Connection';
     }
   }
 }

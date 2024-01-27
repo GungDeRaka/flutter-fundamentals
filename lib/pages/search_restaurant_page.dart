@@ -1,6 +1,5 @@
 import 'package:bfaf_restaurant_app/common/style.dart';
-import 'package:bfaf_restaurant_app/providers/restaurant_providers.dart';
-import 'package:bfaf_restaurant_app/providers/search_provider.dart';
+import '../providers/provider_export.dart';
 import 'package:bfaf_restaurant_app/widgets/custom_tile.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
